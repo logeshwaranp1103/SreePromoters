@@ -1,0 +1,678 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --primary: #F5901E;
+    --primary-dark: #D4750B;
+    --primary-light: #FFF4E8;
+    --ink: #141210;
+    --ink-light: #211E19;
+    --muted: #637173;
+    --accent-green: #66B336;
+    --accent-green-light: #EFF8E7;
+    --border: #E7E4DE;
+    --surface: #FFFFFF;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #141210;
+    overflow-x: hidden;
+    font-size: 15px;
+    line-height: 1.5;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+}
+
+/* Custom animations & subtle transitions (hardware-accelerated, zero lag) */
+@keyframes pulseSubtle {
+  0%, 100% { transform: scale3d(1, 1, 1); }
+  50% { transform: scale3d(1.03, 1.03, 1); }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes softGlow {
+  0%, 100% {
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+  }
+  50% {
+    box-shadow: 0 14px 32px rgba(37, 211, 102, 0.6);
+  }
+}
+
+@keyframes orangePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 144, 30, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(245, 144, 30, 0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes textLineReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalBackdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalContentEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale3d(0.97, 0.97, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes dropdownSlideDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes testimonialSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tooltipSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(8px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideProgressBar {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-slide-progress {
+  animation: slideProgressBar linear forwards;
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-tab-fade {
+  animation: tabFadeIn 200ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tab-fade {
+    animation: none !important;
+  }
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-flow {
+  background-size: 200% auto;
+  animation: gradientFlow 4s ease infinite;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translate3d(-100%, 0, 0); }
+  100% { transform: translate3d(200%, 0, 0); }
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 3.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  will-change: transform;
+}
+
+.animate-float-slow {
+  animation: floatSlow 7.5s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  will-change: transform;
+}
+
+.animate-whatsapp-glow {
+  animation: softGlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-orange-pulse {
+  animation: orangePulse 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.animate-text-reveal {
+  display: inline-block;
+  animation: textLineReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropFadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-content {
+  animation: modalContentEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@keyframes scrollVerticalSmooth {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.animate-scroll-vertical {
+  animation: scrollVerticalSmooth 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-dropdown-menu {
+  animation: dropdownSlideDown 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.animate-testimonial-slide {
+  animation: testimonialSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.animate-tooltip-in {
+  animation: tooltipSlideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.text-highlight-accent {
+  background-image: linear-gradient(120deg, rgba(245, 144, 30, 0.18) 0%, rgba(245, 144, 30, 0.22) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 38%;
+  background-position: 0 88%;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+.delay-50 { animation-delay: 50ms; transition-delay: 50ms; }
+.delay-75 { animation-delay: 75ms; transition-delay: 75ms; }
+.delay-100 { animation-delay: 100ms; transition-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; transition-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; transition-delay: 200ms; }
+.delay-250 { animation-delay: 250ms; transition-delay: 250ms; }
+.delay-300 { animation-delay: 300ms; transition-delay: 300ms; }
+.delay-350 { animation-delay: 350ms; transition-delay: 350ms; }
+.delay-400 { animation-delay: 400ms; transition-delay: 400ms; }
+.delay-450 { animation-delay: 450ms; transition-delay: 450ms; }
+.delay-500 { animation-delay: 500ms; transition-delay: 500ms; }
+.delay-550 { animation-delay: 550ms; transition-delay: 550ms; }
+.delay-600 { animation-delay: 600ms; transition-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; transition-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; transition-delay: 800ms; }
+
+/* Card interactive gloss sweep */
+.card-gloss-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-gloss-sweep::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 65%
+  );
+  transform: translate3d(-100%, 0, 0) rotate(25deg);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.card-gloss-sweep:hover::after {
+  transform: translate3d(100%, 0, 0) rotate(25deg);
+}
+
+@keyframes borderGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(245, 144, 30, 0.25), 0 10px 28px rgba(0, 0, 0, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(245, 144, 30, 0.5), 0 16px 36px rgba(0, 0, 0, 0.18);
+  }
+}
+
+.animate-border-glow {
+  animation: borderGlowPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes gridCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale3d(0.97, 0.97, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.animate-grid-card {
+  animation: gridCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Enhanced Text Animations & Ken Burns effects */
+@keyframes textGradientShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-gradient-shimmer {
+  background: linear-gradient(90deg, #F5901E 0%, #FF9F38 25%, #E67A0A 50%, #F5901E 75%, #D4750B 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: textGradientShimmer 4.5s ease infinite;
+}
+
+@keyframes textFloatSubtle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+.animate-text-float {
+  animation: textFloatSubtle 4s ease-in-out infinite;
+}
+
+@keyframes textGlowPulse {
+  0%, 100% {
+    text-shadow: 0 0 0 rgba(245, 144, 30, 0);
+  }
+  50% {
+    text-shadow: 0 0 14px rgba(245, 144, 30, 0.45);
+  }
+}
+
+.animate-text-glow {
+  animation: textGlowPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  50% {
+    transform: scale3d(1.06, 1.06, 1) translate3d(-0.8%, -0.6%, 0);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes titleUnderlineGrow {
+  from {
+    width: 0%;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+.animate-underline-grow {
+  animation: titleUnderlineGrow 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Button subtle gloss sweep on hover */
+.btn-gloss {
+  position: relative;
+  overflow: hidden;
+}
+.btn-gloss::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(-150%, 0, 0) skewX(-20deg);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-gloss:hover::after {
+  transform: translate3d(350%, 0, 0) skewX(-20deg);
+}
+
+/* Glossy Glassmorphic Surface */
+.glass-glossy {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.52) 48%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 
+    0 10px 30px -5px rgba(245, 144, 30, 0.08),
+    0 4px 12px -2px rgba(20, 18, 16, 0.05),
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.35);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+
+.glass-glossy:hover {
+  box-shadow: 
+    0 14px 36px -6px rgba(245, 144, 30, 0.12),
+    0 6px 16px -2px rgba(20, 18, 16, 0.07),
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.4);
+  border-color: rgba(255, 255, 255, 0.95);
+}
+
+.glass-glossy::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  pointer-events: none;
+}
+
+/* Button responsive press & hover micro-interaction */
+.btn-interactive {
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+.btn-interactive:hover {
+  transform: translate3d(0, -2px, 0);
+}
+.btn-interactive:active {
+  transform: translate3d(0, 0, 0) scale(0.97);
+}
+
+/* Card lift micro-interaction */
+.card-hover-lift {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+  will-change: transform, box-shadow;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+.card-hover-lift:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 18px 36px -6px rgba(0, 0, 0, 0.08), 0 6px 14px -2px rgba(245, 144, 30, 0.08);
+}
+
+/* Nav Link Hover Underline Indicator */
+.nav-link-indicator {
+  position: relative;
+  transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link-indicator::after {
+  content: "";
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  width: 0%;
+  height: 2px;
+  background: #F5901E;
+  border-radius: 9999px;
+  transform: translate3d(-50%, 0, 0);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link-indicator:hover::after {
+  width: 75%;
+}
+
+/* Smooth Image Scale on Hover */
+.img-hover-scale {
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.35, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.group:hover .img-hover-scale {
+  transform: scale3d(1.05, 1.05, 1);
+}
+
+/* =========================================================================
+   COMPLETELY HIDE ALL INBUILT SCROLLBARS (Site-wide across all elements & browsers)
+   Maintains 100% full mouse, trackpad, and touch scrolling functionality
+   while making scrollbars completely invisible.
+   ========================================================================= */
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html,
+body {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+::-webkit-scrollbar,
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none !important;
+  width: 0px !important;
+  height: 0px !important;
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+  display: none !important;
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+  display: none !important;
+  background: transparent !important;
+}
+
+.scrollbar-none {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+  width: 0px !important;
+  height: 0px !important;
+}
+
+/* =========================================================================
+   🗺️ PROPERTIES PAGE INTERACTIVE MAP HEIGHT (Easy to edit!)
+   Change the height value below anytime (e.g. 750px, 850px, 900px, 80vh).
+   Whatever you write here will directly control the map height!
+   ========================================================================= */
+:root {
+  --properties-map-height: 670px; /* 👈 CHANGE THIS NUMBER TO ADJUST MAP HEIGHT */
+}
+
+.properties-map-wrapper {
+  height: var(--properties-map-height, 670px) !important;
+  min-height: 440px;
+}
+
+@media (max-width: 639px) {
+  .properties-map-wrapper {
+    /* Responsive height on small mobile screens */
+    height: min(var(--properties-map-height, 670px), 480px) !important;
+  }
+}
+
+/* =========================================================================
+   🧭 FILTER CARD CUSTOM ORANGE SCROLLBAR
+   ========================================================================= */
+.filter-card-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #f5901e #fde8cd;
+}
+.filter-card-scrollbar::-webkit-scrollbar {
+  width: 7px;
+}
+.filter-card-scrollbar::-webkit-scrollbar-track {
+  background: #fde8cd;
+  border-radius: 9999px;
+  margin: 8px 0;
+}
+.filter-card-scrollbar::-webkit-scrollbar-thumb {
+  background: #f5901e;
+  border-radius: 9999px;
+}
+.filter-card-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #e67a0a;
+}
+
+
